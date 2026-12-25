@@ -59,6 +59,7 @@ void esp_opentelemetry_tracing_setup(
 
   sdk_trace::BatchSpanProcessorOptions batch_options;
   batch_options.max_queue_size        = CONFIG_ESP_OPENTELEMETRY_BATCH_MAX_QUEUE_SIZE;
+  batch_options.max_export_batch_size = CONFIG_ESP_OPENTELEMETRY_BATCH_MAX_EXPORT_BATCH_SIZE;
   batch_options.schedule_delay_millis =
       std::chrono::milliseconds(CONFIG_ESP_OPENTELEMETRY_BATCH_SCHEDULE_DELAY_MS);
 
@@ -107,9 +108,9 @@ void esp_opentelemetry_tracing_setup(
     [[maybe_unused]] opentelemetry::sdk::resource::ResourceAttributes resource_attrs) {
 #if defined(CONFIG_ESP_OPENTELEMETRY_TRACING_ENABLED) && \
     defined(CONFIG_ESP_OPENTELEMETRY_EXPORTER_OTLP_HTTP)
-  const std::string endpoint = CONFIG_ESP_OPENTELEMETRY_TRACING_OTLP_BASE_URL;
+  const std::string endpoint = CONFIG_ESP_OPENTELEMETRY_TRACING_OTLP_ENDPOINT;
   if (endpoint.empty()) {
-    ESP_LOGW(TAG, "tracing base URL is empty; tracing disabled.");
+    ESP_LOGW(TAG, "tracing endpoint is empty; tracing disabled.");
     return;
   }
   esp_opentelemetry_tracing_setup(
